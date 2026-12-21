@@ -3,6 +3,8 @@
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\CategoryController;
+use App\Http\Controllers\MenuController;
 
 // Placeholder sementara sebelum halaman Katalog Publik digabungkan
 Route::get('/', function () {
@@ -26,7 +28,15 @@ Route::middleware('auth')->group(function () {
 });
 
 // === ANGGOTA 2: KATEGORI & MENU ===
-// (Kosongkan, akan diisi pada branch Anggota 2)
+Route::middleware(['auth', 'owner'])->group(function () {
+    Route::resource('categories', CategoryController::class)->except(['create', 'show', 'edit']);
+    Route::resource('menus', MenuController::class)->except(['index', 'show']);
+});
+
+Route::middleware('auth')->group(function () {
+    Route::get('/menus/{menu}/download-photo', [MenuController::class, 'downloadPhoto'])->name('menus.download');
+    Route::resource('menus', MenuController::class)->only(['index', 'show']);
+});
 
 // === ANGGOTA 3: KASIR, RIWAYAT & STRUK PDF ===
 // (Kosongkan, akan diisi pada branch Anggota 3)
