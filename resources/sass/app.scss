@@ -21,6 +21,7 @@ $font-family-sans-serif: 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
 // Bootstrap & Bootstrap Icons
 @import "bootstrap/scss/bootstrap";
 @import "bootstrap-icons/font/bootstrap-icons.css";
+@import "datatables.net-bs5/css/dataTables.bootstrap5.min.css";
 
 // Gaya khusus POS Kedai Kopi
 h1, h2, h3, h4, h5, h6, .navbar-brand {
