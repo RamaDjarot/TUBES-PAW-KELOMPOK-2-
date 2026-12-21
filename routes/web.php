@@ -1,7 +1,35 @@
 <?php
 
+use App\Http\Controllers\AuthController;
+use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 
+// Placeholder sementara sebelum halaman Katalog Publik digabungkan
 Route::get('/', function () {
-    return view('welcome');
+    return redirect()->route('login');
+})->name('catalog.index');
+
+// === ANGGOTA 1: AUTH & PROFIL ===
+Route::middleware('guest')->group(function () {
+    Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
+    Route::post('/login', [AuthController::class, 'login'])->name('login.post');
 });
+
+Route::middleware('auth')->group(function () {
+    Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
+    Route::get('/profile', [ProfileController::class, 'index'])->name('profile.index');
+
+    // Placeholder /home sementara sebelum Dashboard digabungkan
+    Route::get('/home', function () {
+        return redirect()->route('profile.index');
+    })->name('home');
+});
+
+// === ANGGOTA 2: KATEGORI & MENU ===
+// (Kosongkan, akan diisi pada branch Anggota 2)
+
+// === ANGGOTA 3: KASIR, RIWAYAT & STRUK PDF ===
+// (Kosongkan, akan diisi pada branch Anggota 3)
+
+// === ANGGOTA 4: DASHBOARD & EXPORT ===
+// (Kosongkan, akan diisi pada branch Anggota 4)
