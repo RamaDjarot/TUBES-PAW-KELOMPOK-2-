@@ -11,19 +11,19 @@ class UserSeeder extends Seeder
     public function run(): void
     {
         User::updateOrCreate(['email' => 'owner@kedai.id'], [
-            'name' => 'Sari Wulandari',
+            'name' => 'Rahmad Halu',
             'password' => Hash::make('password123'),
             'role' => 'owner',
         ]);
 
-        User::updateOrCreate(['email' => 'dina@kedai.id'], [
-            'name' => 'Dina Pratiwi',
+        User::updateOrCreate(['email' => 'cello@kedai.id'], [
+            'name' => 'Marselox Hihu',
             'password' => Hash::make('password123'),
             'role' => 'kasir',
         ]);
 
-        User::updateOrCreate(['email' => 'raka@kedai.id'], [
-            'name' => 'Raka Pratama',
+        User::updateOrCreate(['email' => 'okil@kedai.id'], [
+            'name' => 'Monang Okil',
             'password' => Hash::make('password123'),
             'role' => 'kasir',
         ]);
