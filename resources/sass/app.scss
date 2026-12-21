@@ -1,0 +1,106 @@
+// Fonts
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700&display=swap');
+
+// Override variabel Bootstrap 5 sesuai Spesifikasi UI/UX
+$primary: #3B2418;          // Espresso
+$secondary: #9C4F22;        // Caramel
+$body-bg: #F6F1E9;          // Oat
+$body-color: #231F1C;       // Charcoal
+$text-muted: #6B5E53;
+$border-color: #E2D8C8;
+$success: #2E6B45;
+$warning: #E9A820;
+$danger: #A8322A;
+$card-bg: #FFFFFF;
+$card-border-color: #E2D8C8;
+$card-border-radius: 10px;
+$input-border-color: #8C7B6B;
+$border-radius: 6px;
+$font-family-sans-serif: 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
+
+// Bootstrap & Bootstrap Icons
+@import "bootstrap/scss/bootstrap";
+@import "bootstrap-icons/font/bootstrap-icons.css";
+
+// Gaya khusus POS Kedai Kopi
+h1, h2, h3, h4, h5, h6, .navbar-brand {
+    font-family: 'Plus Jakarta Sans', 'IBM Plex Sans', sans-serif;
+}
+
+.tabular-nums {
+    font-variant-numeric: tabular-nums;
+}
+
+.pos-card {
+    border: 1px solid #E2D8C8;
+    border-radius: 10px;
+    background-color: #FFFFFF;
+    box-shadow: 0 1px 3px rgba(59, 36, 24, 0.08);
+}
+
+.navbar-coffee {
+    background-color: #3B2418;
+    .nav-link {
+        color: rgba(255, 255, 255, 0.78);
+        font-weight: 500;
+        padding-bottom: 0.45rem;
+        border-bottom: 3px solid transparent;
+        &:hover { color: #FFFFFF; }
+        &.active {
+            color: #FFFFFF;
+            font-weight: 700;
+            border-bottom-color: #9C4F22;
+        }
+    }
+}
+
+.btn {
+    min-height: 40px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+}
+
+.btn-pos-touch {
+    min-width: 44px;
+    min-height: 44px;
+}
+
+.btn:focus-visible,
+.form-control:focus,
+.form-select:focus {
+    border-color: #9C4F22;
+    box-shadow: 0 0 0 3px rgba(156, 79, 34, 0.28);
+}
+
+// Badge semantik ramah buta warna
+.badge-status-success { background-color: #E3F0E7; color: #1F5C39; font-weight: 600; }
+.badge-status-warning { background-color: #FFF0C7; color: #7A4D00; font-weight: 600; }
+.badge-status-danger  { background-color: #FBE4E1; color: #9B2C25; font-weight: 600; }
+.badge-role-owner     { background-color: #3B2418; color: #FFFFFF; }
+.badge-role-kasir     { background-color: #9C4F22; color: #FFFFFF; }
+
+.category-pill.active {
+    background-color: #9C4F22 !important;
+    color: #FFFFFF !important;
+    border-color: #9C4F22 !important;
+}
+
+.menu-card-disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+.menu-thumb-56 {
+    width: 56px;
+    height: 56px;
+    object-fit: cover;
+    border-radius: 6px;
+}
+
+.menu-ratio-4-3 {
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    width: 100%;
+}
