@@ -56,50 +56,53 @@
                                 </div>
                             </td>
                         </tr>
-
-                        {{-- Modal Edit Kategori --}}
-                        <div class="modal fade" id="modalEditCategory{{ $category->id }}" tabindex="-1">
-                            <div class="modal-dialog">
-                                <form action="{{ route('categories.update', $category) }}" method="POST" class="modal-content">
-                                    @csrf
-                                    @method('PUT')
-                                    <div class="modal-header">
-                                        <h5 class="modal-title fw-bold">Edit Kategori</h5>
-                                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-                                    </div>
-                                    <div class="modal-body">
-                                        <div class="mb-3">
-                                            <label class="form-label fw-semibold small">Nama Kategori *</label>
-                                            <input type="text" name="name" class="form-control slug-source"
-                                                   data-target="editSlugPreview{{ $category->id }}"
-                                                   value="{{ session('open_modal') === 'edit-'.$category->id ? old('name') : $category->name }}">
-                                            @if (session('open_modal') === 'edit-'.$category->id)
-                                                @error('name') <div class="text-danger small mt-1">{{ $message }}</div> @enderror
-                                            @endif
-                                        </div>
-                                        <div class="mb-3">
-                                            <label class="form-label fw-semibold small">Pratinjau Slug</label>
-                                            <input type="text" class="form-control bg-light" id="editSlugPreview{{ $category->id }}"
-                                                   value="{{ $category->slug }}" readonly>
-                                        </div>
-                                        <div class="mb-0">
-                                            <label class="form-label fw-semibold small">Deskripsi</label>
-                                            <textarea name="description" class="form-control" rows="2">{{ session('open_modal') === 'edit-'.$category->id ? old('description') : $category->description }}</textarea>
-                                        </div>
-                                    </div>
-                                    <div class="modal-footer">
-                                        <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Tutup</button>
-                                        <button type="submit" class="btn btn-primary">Simpan</button>
-                                    </div>
-                                </form>
-                            </div>
-                        </div>
                     @endforeach
                 </tbody>
             </table>
         </div>
     @endif
 </div>
+{{-- Modal Edit Kategori di luar <table> agar HTML valid --}}
+@foreach ($categories as $category)
+    <div class="modal fade" id="modalEditCategory{{ $category->id }}" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <form action="{{ route('categories.update', $category) }}" method="POST">
+                    @csrf
+                    @method('PUT')
+                    <div class="modal-header">
+                        <h5 class="modal-title fw-bold mb-0">Edit Kategori</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold small">Nama Kategori *</label>
+                            <input type="text" name="name" class="form-control slug-source"
+                                   data-target="editSlugPreview{{ $category->id }}"
+                                   value="{{ session('open_modal') === 'edit-'.$category->id ? old('name') : $category->name }}">
+                            @if (session('open_modal') === 'edit-'.$category->id)
+                                @error('name') <div class="text-danger small mt-1">{{ $message }}</div> @enderror
+                            @endif
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold small">Pratinjau Slug</label>
+                            <input type="text" class="form-control" id="editSlugPreview{{ $category->id }}"
+                                   value="{{ $category->slug }}" readonly>
+                        </div>
+                        <div class="mb-0">
+                            <label class="form-label fw-semibold small">Deskripsi</label>
+                            <textarea name="description" class="form-control" rows="3">{{ session('open_modal') === 'edit-'.$category->id ? old('description') : $category->description }}</textarea>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Tutup</button>
+                        <button type="submit" class="btn btn-primary">Simpan</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+@endforeach
 
 {{-- Modal Tambah Kategori --}}
 <div class="modal fade" id="modalCreateCategory" tabindex="-1">
