@@ -105,3 +105,45 @@ h1, h2, h3, h4, h5, h6, .navbar-brand {
     object-fit: cover;
     width: 100%;
 }
+
+.modal {
+    z-index: 1055;
+}
+
+.modal-backdrop {
+    z-index: 1050;
+}
+
+.modal-content {
+    background-color: #FFFFFF !important;
+    color: #231F1C;
+    border: 1px solid #E2D8C8;
+    border-radius: 10px;
+    box-shadow: 0 12px 32px rgba(59, 36, 24, 0.22);
+    overflow: hidden;
+}
+
+.modal-header {
+    padding: 1rem 1.25rem;
+    border-bottom: 1px solid #E2D8C8;
+}
+
+.modal-body {
+    padding: 1.25rem;
+}
+
+.modal-footer {
+    padding: 0.875rem 1.25rem;
+    border-top: 1px solid #E2D8C8;
+    background-color: #FAF7F2;
+}
+
+.modal-body .form-control {
+    background-color: #FFFFFF;
+}
+
+.modal-body .form-control[readonly],
+.modal-body .form-control.bg-light {
+    background-color: #F6F1E9 !important;
+    color: #6B5E53;
+}
