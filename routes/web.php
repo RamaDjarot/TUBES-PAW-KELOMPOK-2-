@@ -5,11 +5,11 @@ use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\MenuController;
+use App\Http\Controllers\CatalogController;
+use App\Http\Controllers\OrderController;
 
-// Placeholder sementara sebelum halaman Katalog Publik digabungkan
-Route::get('/', function () {
-    return redirect()->route('login');
-})->name('catalog.index');
+// === ANGGOTA 3: KATALOG PUBLIK ===
+Route::get('/', [CatalogController::class, 'index'])->name('catalog.index');
 
 // === ANGGOTA 1: AUTH & PROFIL ===
 Route::middleware('guest')->group(function () {
@@ -39,7 +39,15 @@ Route::middleware('auth')->group(function () {
 });
 
 // === ANGGOTA 3: KASIR, RIWAYAT & STRUK PDF ===
-// (Kosongkan, akan diisi pada branch Anggota 3)
+Route::middleware('auth')->group(function () {
+    Route::get('/orders', [OrderController::class, 'index'])->name('orders.index');
+    Route::get('/orders/create', [OrderController::class, 'create'])->name('orders.create');
+    Route::post('/orders', [OrderController::class, 'store'])->name('orders.store');
+    Route::get('/orders/{order}', [OrderController::class, 'show'])->name('orders.show');
+    Route::patch('/orders/{order}/settle', [OrderController::class, 'settle'])->name('orders.settle');
+    Route::patch('/orders/{order}/cancel', [OrderController::class, 'cancel'])->name('orders.cancel');
+    Route::get('/orders/{order}/receipt', [OrderController::class, 'receiptPdf'])->name('orders.receipt');
+});
 
 // === ANGGOTA 4: DASHBOARD & EXPORT ===
 // (Kosongkan, akan diisi pada branch Anggota 4)
