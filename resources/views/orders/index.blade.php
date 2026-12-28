@@ -1,15 +1,33 @@
 @extends('layouts.app')
 
 @section('content')
-<div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
     <div>
-        <h1 class="h4 fw-bold mb-0">Riwayat Transaksi</h1>
-        <p class="text-muted small mb-0">Pantau pesanan, lunasi open bill, batalkan transaksi, atau cetak struk PDF 80 mm.</p>
+        <h1 class="h3 fw-bold mb-0">Riwayat Transaksi</h1>
+        <p class="text-muted small mb-0">
+            Pantau pesanan, lunasi open bill, batalkan transaksi, atau cetak struk PDF 80 mm.
+        </p>
     </div>
-    <a href="{{ route('orders.create') }}" class="btn btn-primary btn-sm">
-        <i class="bi bi-plus-circle"></i> Transaksi Baru
-    </a>
+
+    <div class="d-flex flex-wrap gap-2">
+        @if (auth()->user()->isOwner())
+            <a href="{{ route('orders.export.excel', request()->query()) }}"
+               class="btn btn-outline-success btn-sm d-flex align-items-center gap-1">
+                <i class="bi bi-file-earmark-excel"></i> Export Excel
+            </a>
+            <a href="{{ route('orders.export.pdf', request()->query()) }}"
+               target="_blank"
+               class="btn btn-outline-danger btn-sm d-flex align-items-center gap-1">
+                <i class="bi bi-file-earmark-pdf"></i> Export PDF
+            </a>
+        @endif
+
+        <a href="{{ route('orders.create') }}" class="btn btn-primary btn-sm">
+            + Transaksi Baru
+        </a>
+    </div>
 </div>
+
 
 <div class="pos-card p-3 mb-3">
     <form action="{{ route('orders.index') }}" method="GET" class="row g-2 align-items-end">
