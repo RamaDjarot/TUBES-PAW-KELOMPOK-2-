@@ -7,6 +7,8 @@ use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\MenuController;
 use App\Http\Controllers\CatalogController;
 use App\Http\Controllers\OrderController;
+use App\Http\Controllers\HomeController;
+use App\Http\Controllers\ReportController;
 
 // === ANGGOTA 3: KATALOG PUBLIK ===
 Route::get('/', [CatalogController::class, 'index'])->name('catalog.index');
@@ -50,4 +52,11 @@ Route::middleware('auth')->group(function () {
 });
 
 // === ANGGOTA 4: DASHBOARD & EXPORT ===
-// (Kosongkan, akan diisi pada branch Anggota 4)
+Route::middleware('auth')->group(function () {
+    Route::get('/home', [HomeController::class, 'index'])->name('home');
+});
+
+Route::middleware(['auth', 'owner'])->group(function () {
+    Route::get('/orders-export/excel', [ReportController::class, 'exportExcel'])->name('orders.export.excel');
+    Route::get('/orders-export/pdf', [ReportController::class, 'exportPdf'])->name('orders.export.pdf');
+});
