@@ -2,10 +2,12 @@ import 'bootstrap';
 import Swal from 'sweetalert2';
 import $ from 'jquery';
 import DataTable from 'datatables.net-bs5';
+import Chart from 'chart.js/auto';
 
 window.Swal = Swal;
 window.$ = window.jQuery = $;
 window.DataTable = DataTable;
+window.Chart = Chart;
 
 // Dialog konfirmasi SweetAlert2 otomatis untuk form dengan class .form-confirm
 document.addEventListener('submit', (e) => {
